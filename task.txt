@@ -1,0 +1,23 @@
+1. Create a Dockerfile with instructions for building a Docker application image.
+
+Note: Use Python 3.10 for the application to work correctly
+
+2. Write a docker-compose.yaml with the configuration for the application and PostgreSQL.
+
+3. Use Docker Compose to build the environment, and the docker-compose up command to start the environment.
+
+Hint:
+
+Change the SQLALCHEMY_DATABASE_URL database connection string: it is located in the \\conf\\db.py file.
+Instead of localhost, insert the PostgreSQL service name from your docker-compose.yaml file.
+
+SQLALCHEMY_DATABASE_URL = f"postgresql+psycopg2://postgres:567234@localhost:5432/hw02"
+
+When you use Docker Compose, each service (container) has its own network, and they
+usually cannot access each other using localhost. Instead, you should use the service name as the hostname.
+
+4. Test the functionality of the application and the availability of the database.
+
+💡 Hint:
+
+After running the application container, the view in the browser should look like this:
